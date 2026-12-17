@@ -25,13 +25,17 @@ html.is-mobile .location { padding-bottom:100px; }
 .location__full { line-height:1.2; }
 .programs { display:grid; grid-template-columns:repeat(3,1fr); gap:40px; width:1040px; font-size:48px; line-height:1; }
 .programs a { color:#141414; text-decoration:none; }
-.programs img { display:block; width:100%; height:auto; margin-bottom:40px; transition:filter .25s; }
-.programs a:hover img { filter:brightness(.8); }
+.program-photo { display:block; overflow:hidden; border-radius:4px; margin-bottom:40px; }
+.program-photo img { display:block; width:100%; height:auto; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .program-photo img { transition:transform .45s ease; }
+  .programs a:hover img { transform:scale(1.07); }
+}
 html.is-tablet .programs { width:100%; gap:26px; font-size:31px; }
-html.is-tablet .programs img { margin-bottom:26px; }
+html.is-tablet .program-photo { margin-bottom:26px; }
 html.is-tablet .services__title { font-size:58px; }
 html.is-mobile .programs { width:100%; gap:13px; font-size:18px; }
-html.is-mobile .programs img { margin-bottom:14px; }
+html.is-mobile .program-photo { margin-bottom:14px; }
 html.is-belyaevo.is-mobile .services__title { font-size:30px; }
 #navigation { position:fixed; inset:18px 16px auto auto; margin:0; border:0; padding:24px; width:340px; background:#141414; color:white; font:500 18px Raleway,sans-serif; }
 #navigation::backdrop { background:#0007; }
