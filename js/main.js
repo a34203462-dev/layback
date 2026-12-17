@@ -12,7 +12,7 @@
   const HERO_DESKTOP = 982;
   const HERO_TABLET = 1000;
   const HERO_MOBILE = 852;
-  const MOBILE_BREAK = 768;
+  const MOBILE_BREAK = Number(document.documentElement.dataset.mobileBreak) || 768;
   const TABLET_MAX = 1100;
   /* планшетная раскладка живёт только на страницах, где подключён tablet.css */
   const TABLET_ENABLED = !!document.querySelector('link[href*="tablet.css"]');
@@ -587,8 +587,9 @@
     });
   }
 
-  function layoutTabletStack() {
-    if (!isTablet()) return;
+  function layoutContentStack() {
+    var auto = document.documentElement.dataset.flow === "auto";
+    if (!isTablet() && !auto) return;
     var about = document.querySelector(".about");
     var amenities = document.querySelector(".amenities");
     var services = document.querySelector(".services");
@@ -597,7 +598,7 @@
     if (!about || !amenities) return;
 
     /* отступы уже заложены в padding-bottom секций (136px), см. макет Tab 744 */
-    var y = about.offsetTop + about.offsetHeight + 123;
+    var y = about.offsetTop + about.offsetHeight + (isTablet() ? 123 : 0);
     amenities.style.top = y + "px";
     y += amenities.offsetHeight;
     if (services) {
@@ -622,7 +623,7 @@
     var page = document.querySelector(".page");
     if (!faq || !reviews) return;
 
-    layoutTabletStack();
+    layoutContentStack();
 
     var mobile = isMobile();
     var tablet = isTablet();
@@ -677,6 +678,9 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     initScale();
+    if (document.documentElement.dataset.flow === "auto") {
+      document.fonts.ready.then(layoutAfterFaq);
+    }
     initHeader();
     initGallery();
     initReviews();
