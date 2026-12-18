@@ -552,7 +552,15 @@
   function initOffers() {
     var el = document.querySelector(".js-offers-slider");
     if (!el || typeof Swiper === "undefined") return;
-    duplicateSlides(el, 8);
+    var offerCount = duplicateSlides(el, 8);
+    if (!offerCount) return;
+    var dots = el.querySelector(".sales__dots");
+    dots.innerHTML = '<span class="swiper-pagination-bullet"></span>'.repeat(offerCount);
+    function showOffer(swiper) {
+      Array.from(dots.children).forEach(function (dot, i) {
+        dot.classList.toggle("swiper-pagination-bullet-active", i === swiper.realIndex % offerCount);
+      });
+    }
     new Swiper(".js-offers-slider", {
       loop: true,
       speed: 300,
@@ -566,9 +574,7 @@
         disableOnInteraction: false,
         pauseOnMouseEnter: true
       },
-      pagination: {
-        el: ".sales__dots"
-      }
+      on: { init: showOffer, realIndexChange: showOffer }
     });
   }
 

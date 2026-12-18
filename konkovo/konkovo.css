@@ -48,3 +48,21 @@ html.is-belyaevo.is-mobile .hero { padding-bottom: max(175px, calc(var(--sticky-
   html.is-belyaevo:not(.is-mobile):not(.is-tablet) .hero__brand { top:30%; }
   html.is-belyaevo:not(.is-mobile):not(.is-tablet) .hero__titles { top:calc(30% + 89px); }
 }
+
+.sale-card--gift { background: #302917 url("kon-gift.webp") center / cover; }
+html .sale-card--gift .sale-card__title { font-size:64px; line-height:.91; }
+.sale-card--gift .sale-card__btn {
+  position:absolute; bottom:16px; right:16px; width:120px; padding:0;
+}
+html.is-tablet .sale-card--friend .sale-card__title { font-size:48px; }
+html.is-tablet .sale-card--pass .sale-card__title { font-size:32px; }
+html.is-mobile .sale-card__text { font-size:14px; line-height:1.04; }
+html.is-mobile .sale-card--friend .sale-card__title { width:175px; height:72px; }
+html.is-mobile .sale-card--friend .sale-card__text { width:208px; }
+html.is-mobile .sale-card--friend br { display:none; }
+html.is-mobile .sale-card--friend .sale-card__art-wrap { transform:translate(-49%,-9%) scale(1.15) rotate(-51deg); }
+html.is-mobile .sale-card--gift .sale-card__title { font-size:46px; }
+html.is-mobile .sale-card--gift .sale-card__btn { width:93px; }
+html.is-mobile .sale-card--pass .sale-card__title { font-size:26px; }
+html.is-mobile .sale-card--pass .sale-card__text { width:180px; }
+html.is-mobile .sale-card--pass .sale-card__art-wrap { transform:translate(-53px,-12px) scale(.8); }
