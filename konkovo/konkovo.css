@@ -6,14 +6,14 @@ html.is-belyaevo .hero .hero__bg img {
   background:linear-gradient(to bottom, transparent, rgba(0,0,0,.9245));
 }
 html:not(.is-mobile):not(.is-tablet) .hero {
-  --brand-top:min(calc(var(--hero-visible) * .515275), calc(var(--hero-visible) - 335px));
+  --brand-top:min(calc(var(--hero-h) * .515275), calc(var(--hero-h) - 335px));
 }
 html.is-belyaevo:not(.is-mobile):not(.is-tablet) .hero__brand {
   top:var(--brand-top); left:291px;
 }
 html.is-belyaevo:not(.is-mobile):not(.is-tablet) .hero__titles {
   top:calc(var(--brand-top) + 89px);
-  bottom:calc(var(--hero-h) - var(--hero-visible) + 22px);
+  bottom:22px;
 }
 html.is-belyaevo .hero__meta { width:100%; }
 html:is(.is-tablet,.is-mobile) .hero__bg::after {
@@ -83,3 +83,13 @@ html.is-mobile .sale-card--pass .sale-card__art-wrap { transform:translate(-53px
   width:8px; height:8px; margin:0; opacity:1; background:#e0e0e0;
 }
 .sales .sales__dots .swiper-pagination-bullet-active { background:#141414; }
+
+/* Сохраняем ширину кадра и сдвигаем фото вслед за заголовком. */
+html.is-belyaevo:not(.is-mobile):not(.is-tablet) .hero .hero__bg img {
+  width:100%;
+  height:auto;
+  top:max(-180px, calc(var(--brand-top) - 519px));
+}
+html:not(.is-mobile):not(.is-tablet) .hero__overlay {
+  top:40.43%;
+}

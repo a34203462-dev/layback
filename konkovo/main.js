@@ -54,9 +54,8 @@
     var vp = mobile ? VIEWPORT_MOBILE : tablet ? VIEWPORT_TABLET : VIEWPORT_DESKTOP;
     var heroDesign = mobile ? HERO_MOBILE : tablet ? HERO_TABLET : HERO_DESKTOP;
     var zoom = width / vp;
-    // На десктопе сохраняем пропорции кадра 1512 × 982 из макета.
-    document.documentElement.style.setProperty("--hero-visible", Math.min(height / zoom, heroDesign) + "px");
-    var heroH = mobile || tablet ? height / zoom : HERO_DESKTOP;
+    var heroH = height / zoom;
+    if (!mobile && !tablet) heroH = Math.max(560, Math.min(heroH, heroDesign));
     document.documentElement.classList.toggle("is-mobile", mobile);
     document.documentElement.classList.toggle("is-tablet", tablet);
     document.documentElement.classList.toggle("is-tablet-compact", tablet && heroH < 780);
