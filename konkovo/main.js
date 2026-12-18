@@ -202,6 +202,9 @@
         el.style.setProperty("--rise", -shift + "px");
       }
 
+      var textY = !isMobile() && !isTablet() && y > 0 ? -y * 0.16 : 0;
+      root.style.setProperty("--hero-text-y", textY + "px");
+
       var isLight = false;
       var viewH = viewHeight();
       if ((isMobile() || isTablet()) && amenities && lightTrigger) {
