@@ -5,11 +5,15 @@ html.is-belyaevo .hero .hero__bg img {
 .hero .hero__overlay {
   background:linear-gradient(to bottom, transparent, rgba(0,0,0,.9245));
 }
+html:not(.is-mobile):not(.is-tablet) .hero {
+  --brand-top:min(calc(var(--hero-visible) * .515275), calc(var(--hero-visible) - 335px));
+}
 html.is-belyaevo:not(.is-mobile):not(.is-tablet) .hero__brand {
-  top:calc(var(--hero-h) * .515); left:291px;
+  top:var(--brand-top); left:291px;
 }
 html.is-belyaevo:not(.is-mobile):not(.is-tablet) .hero__titles {
-  top:calc(var(--hero-h) * .515 + 89px); bottom:22px;
+  top:calc(var(--brand-top) + 89px);
+  bottom:calc(var(--hero-h) - var(--hero-visible) + 22px);
 }
 html.is-belyaevo .hero__meta { width:100%; }
 html:is(.is-tablet,.is-mobile) .hero__bg::after {
@@ -22,6 +26,10 @@ html:is(.is-tablet,.is-mobile) .hero__meta {
 }
 html.is-belyaevo.is-mobile .hero__meta { width:100%; font-size:17px; }
 html.is-mobile .hero__brand { padding-left:23px; }
+html.is-belyaevo.is-mobile .hero__titles { gap:28px; }
+html.is-tablet .hero__brand { padding-left:10px; }
+html.is-tablet:not(.is-tablet-compact) .hero { padding-bottom:160px; }
+html.is-tablet:not(.is-tablet-compact) .hero__titles { gap:50px; }
 html.is-tablet .hero { justify-content:flex-end; padding-top:100px; }
 html.is-tablet .hero__titles { flex:none; gap:48px; }
 html.is-tablet-compact .hero__titles { gap:16px; }
@@ -48,12 +56,8 @@ html.is-belyaevo.is-mobile .services__title { font-size:30px; }
 #navigation a { display:block; padding:16px 0; color:inherit; text-decoration:none; border-bottom:1px solid #444; }
 #navigation a:hover { text-decoration:underline; }
 #navigation button { float:right; color:inherit; font-size:32px; border:none; background:none; cursor:pointer; }
-html.is-belyaevo.is-mobile .hero { padding-bottom: max(175px, calc(var(--sticky-cta-bottom) + var(--sticky-cta-stack) + var(--sticky-cta-gap))); }
+html.is-belyaevo.is-mobile .hero { padding-bottom: max(190px, calc(var(--sticky-cta-bottom) + var(--sticky-cta-stack) + var(--sticky-cta-gap))); }
 .services .link-arrow, .services__title [data-reveal] { opacity:1; }
-@media (min-aspect-ratio: 2/1) {
-  html.is-belyaevo:not(.is-mobile):not(.is-tablet) .hero__brand { top:30%; }
-  html.is-belyaevo:not(.is-mobile):not(.is-tablet) .hero__titles { top:calc(30% + 89px); }
-}
 
 .sale-card--gift { background: #302917 url("kon-gift.webp") center / cover; }
 html .sale-card--gift .sale-card__title { font-size:64px; line-height:.91; }
